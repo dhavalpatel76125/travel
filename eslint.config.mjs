@@ -10,6 +10,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local QA screenshots and headless Chrome profiles.
+    ".taste-skill/**",
   ]),
 ]);
 

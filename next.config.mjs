@@ -1,8 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Classic dynamic model: pages that read the database export `dynamic = "force-dynamic"`.
   turbopack: {
     rules: {
       "*.css": {
