@@ -115,11 +115,11 @@ export function Td({ children, num, className, ...rest }) {
 /** KPI tiles: [{ label, value, note? }] */
 export function KpiGrid({ items, className }) {
   return (
-    <dl className={cn("grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5", className)}>
+    <dl className={cn("grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-5", className)}>
       {items.map((item) => (
-        <div key={item.label} className="card px-4 py-4">
+        <div key={item.label} className="card min-w-0 px-4 py-4">
           <dt className="text-[13px] font-medium text-muted">{item.label}</dt>
-          <dd className="mt-1.5 text-[26px] font-medium leading-tight tracking-[-0.02em]">{item.value}</dd>
+          <dd className="mt-1.5 text-[24px] font-medium leading-tight tracking-[-0.02em] tabular-nums [overflow-wrap:anywhere] sm:text-[26px]">{item.value}</dd>
           {item.note ? <dd className="mt-1 text-[13px] text-muted">{item.note}</dd> : null}
         </div>
       ))}

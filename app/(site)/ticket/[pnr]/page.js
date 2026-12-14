@@ -191,7 +191,7 @@ export default async function TicketPage({ params }) {
 
           <div className="px-5 py-6 sm:px-7">
             <div className="relative -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
-              <table className="w-full min-w-[300px] text-left text-[15px]">
+              <table className="w-full text-left text-[15px]">
                 <caption className="sr-only">Berths and passengers</caption>
                 <thead>
                   <tr className="border-b border-line">
@@ -201,10 +201,10 @@ export default async function TicketPage({ params }) {
                     <th scope="col" className="py-2 pr-4 font-medium text-muted">
                       Passenger
                     </th>
-                    <th scope="col" className="py-2 pr-4 font-medium text-muted">
+                    <th scope="col" className="hidden py-2 pr-4 font-medium text-muted sm:table-cell">
                       Age
                     </th>
-                    <th scope="col" className="py-2 font-medium text-muted">
+                    <th scope="col" className="hidden py-2 font-medium text-muted sm:table-cell">
                       Gender
                     </th>
                   </tr>
@@ -213,9 +213,14 @@ export default async function TicketPage({ params }) {
                   {passengers.map((p) => (
                     <tr key={p.seat || p.name} className="border-b border-line last:border-0">
                       <td className="py-2.5 pr-4 font-medium whitespace-nowrap">{p.berth}</td>
-                      <td className="py-2.5 pr-4">{p.name}</td>
-                      <td className="py-2.5 pr-4 tabular-nums">{p.age}</td>
-                      <td className="py-2.5">{p.gender}</td>
+                      <td className="py-2.5 pr-4">
+                        {p.name}
+                        <span className="block text-[14px] text-muted sm:hidden">
+                          {p.age} · {p.gender}
+                        </span>
+                      </td>
+                      <td className="hidden py-2.5 pr-4 tabular-nums sm:table-cell">{p.age}</td>
+                      <td className="hidden py-2.5 sm:table-cell">{p.gender}</td>
                     </tr>
                   ))}
                 </tbody>
